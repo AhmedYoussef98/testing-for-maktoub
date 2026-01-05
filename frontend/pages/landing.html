@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مكتوب - منشئ الخطابات الذكي بالذكاء الاصطناعي. أنشئ خطابات احترافية باللغة العربية بسرعة وكفاءة.">
+    <meta name="keywords" content="خطابات, ذكاء اصطناعي, عربي, إنشاء خطابات, مكتوب">
+    <title>مكتوب - منشئ الخطابات الذكي بالذكاء الاصطناعي</title>
+
+    <!-- Critical: Inline theme script to prevent FOUC -->
+    <script>
+    (function() {
+        const STORAGE_KEY = 'theme';
+        const DEFAULT_THEME = 'dark';
+        let theme = DEFAULT_THEME;
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'light' || saved === 'dark') {
+                theme = saved;
+            }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('theme-initializing');
+        const darkBg = '#102320';
+        const lightBg = '#F3F4F6';
+        document.documentElement.style.backgroundColor = theme === 'dark' ? darkBg : lightBg;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                requestAnimationFrame(function() {
+                    document.documentElement.classList.remove('theme-initializing');
+                    document.documentElement.style.backgroundColor = '';
+                });
+            });
+        }
+    })();
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/attached_assets/Favicon/SVG/32x32.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/attached_assets/Favicon/PNG/32x32.png">
+
+    <!-- CSS Loading Order -->
+    <link rel="stylesheet" href="/public/css/output.css">
+    <link rel="stylesheet" href="/public/css/themes.css">
+    <link rel="stylesheet" href="/public/css/landing.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-janna overflow-x-hidden" style="background: var(--bg-primary);">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="landing-nav" id="mainNav">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="/landing" class="nav-logo">
+                <img src="/attached_assets/Logo 2/Secondary Logo/Maktoub secondary logo.svg"
+                     alt="Maktoub Logo" class="logo-image logo-dark">
+                <img src="/attached_assets/Logo 2/Primary logo/Maktoub primary logo.svg"
+                     alt="Maktoub Logo" class="logo-image logo-light">
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="nav-links">
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="/pricing" class="nav-link">الأسعار</a>
+                <a href="/contact" class="nav-link">تواصل معنا</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="nav-actions">
+                <a href="/signup" class="btn-primary-nav">ابدأ مجاناً</a>
+                <a href="/login" class="btn-outline">تسجيل الدخول</a>
+                <button onclick="ThemeService.toggleTheme()" class="theme-toggle" aria-label="تبديل الوضع">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7Z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#features" class="mobile-nav-link">المميزات</a>
+            <a href="/pricing" class="mobile-nav-link">الأسعار</a>
+            <a href="/contact" class="mobile-nav-link">تواصل معنا</a>
+            <div class="mobile-menu-actions">
+                <button onclick="ThemeService.toggleTheme()" class="mobile-theme-toggle" aria-label="تبديل الوضع">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7Z"/>
+                    </svg>
+                    <span>تبديل الوضع</span>
+                </button>
+                <a href="/login" class="btn-outline">تسجيل الدخول</a>
+                <a href="/signup" class="btn-primary-nav">ابدأ مجاناً</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section" id="hero">
+        <!-- Parallax Background Layers -->
+        <div class="hero-bg-layer hero-bg-1"></div>
+        <div class="hero-bg-layer hero-bg-2"></div>
+        <div class="hero-bg-pattern"></div>
+
+        <!-- Floating Decorative Elements -->
+        <div class="floating-elements">
+            <div class="floating-element float-1">
+                <img src="/attached_assets/Icons/Colored/SVG/sparkles _icon.svg" alt="">
+            </div>
+            <div class="floating-element float-2">
+                <img src="/attached_assets/Icons/Colored/SVG/Folder_icon.svg" alt="">
+            </div>
+            <div class="floating-element float-3">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="var(--color-primary)"/>
+                </svg>
+            </div>
+            <div class="floating-element float-4">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="var(--color-primary)" stroke-width="2"/>
+                    <path d="M12 6V12L16 14" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <!-- Hero Text -->
+            <div class="hero-text-wrapper">
+                <h2 class="hero-subtitle" data-animation="fade-up">
+                    مرحباً بك في
+                </h2>
+
+                <h1 class="hero-title">
+                    <span class="title-line line-1">
+                        <span class="word brand-name">مكتوب</span>
+                    </span>
+                    <span class="title-line line-2">
+                        <span class="word">منشئ</span>
+                        <span class="word highlight">الخطابات</span>
+                        <span class="word">الذكي</span>
+                    </span>
+                </h1>
+
+                <p class="hero-description" data-animation="fade-up">
+                    استخدم قوة الذكاء الاصطناعي لإنشاء خطابات احترافية باللغة العربية
+                    بسرعة وكفاءة. وفّر وقتك واحصل على نتائج مذهلة.
+                </p>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="hero-cta" data-animation="fade-up">
+                <a href="/signup" class="btn-hero-primary">
+                    <span>ابدأ الآن مجاناً</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M17.1086 18.5415L18.496 21.3162L19.8833 18.5415L22.658 17.1542L19.8833 15.7668L18.496 12.9922L17.1086 15.7668L14.334 17.1542L17.1086 18.5415Z" fill="#A0ECDC"/>
+                        <path d="M19.444 6.35723L20.5 8.46826L21.556 6.35723L23.667 5.30127L21.556 4.2453L20.5 2.13428L19.444 4.2453L17.333 5.30127L19.444 6.35723Z" fill="#A0ECDC"/>
+                        <path d="M8.83709 17.1883L6.32834 12.1701L1.31006 9.66131L6.32834 7.15256L8.83709 2.13428L11.3458 7.15256L16.3641 9.66131L11.3458 12.1701L8.83709 17.1883Z" fill="white"/>
+                    </svg>
+                </a>
+                <a href="#features" class="btn-hero-secondary">
+                    <span>اكتشف المميزات</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 4L12 20M12 20L6 14M12 20L18 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Stats Counter -->
+            <div class="hero-stats" data-animation="fade-up">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="10000">0</span>
+                    <span class="stat-label">خطاب تم إنشاؤه</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="500">0</span>
+                    <span class="stat-label">مستخدم نشط</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="98">0</span>
+                    <span class="stat-suffix">%</span>
+                    <span class="stat-label">رضا العملاء</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" id="scrollIndicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>اسحب للأسفل</span>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURES SECTION ==================== -->
+    <section class="features-section" id="features">
+        <div class="features-container">
+            <!-- Section Header -->
+            <div class="section-header" data-animation="fade-up">
+                <span class="section-badge">المميزات</span>
+                <h2 class="section-title">
+                    لماذا تختار <span class="highlight">مكتوب</span>؟
+                </h2>
+                <p class="section-description">
+                    منصة متكاملة تجمع بين الذكاء الاصطناعي والاحترافية لإنشاء خطابات عربية مميزة
+                </p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features-grid">
+                <!-- Feature Card 1: AI-Powered -->
+                <div class="feature-card" data-animation="card-reveal">
+                    <div class="feature-icon">
+                        <img src="/attached_assets/Icons/Colored/SVG/sparkles _icon.svg" alt="ذكاء اصطناعي">
+                    </div>
+                    <h3 class="feature-title">ذكاء اصطناعي متقدم</h3>
+                    <p class="feature-description">
+                        تقنيات حديثة لفهم السياق وإنشاء محتوى عربي احترافي ومناسب لجميع أنواع الخطابات
+                    </p>
+                    <div class="feature-glow"></div>
+                </div>
+
+                <!-- Feature Card 2: Templates -->
+                <div class="feature-card" data-animation="card-reveal">
+                    <div class="feature-icon">
+                        <img src="/attached_assets/Icons/Colored/SVG/Folder_icon.svg" alt="قوالب">
+                    </div>
+                    <h3 class="feature-title">قوالب متنوعة</h3>
+                    <p class="feature-description">
+                        مجموعة واسعة من القوالب الجاهزة للخطابات الرسمية والإدارية والتجارية
+                    </p>
+                    <div class="feature-glow"></div>
+                </div>
+
+                <!-- Feature Card 3: Speed -->
+                <div class="feature-card" data-animation="card-reveal">
+                    <div class="feature-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="var(--color-primary)"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">سرعة فائقة</h3>
+                    <p class="feature-description">
+                        إنشاء خطابات احترافية في ثوانٍ معدودة مع إمكانية التعديل والتخصيص
+                    </p>
+                    <div class="feature-glow"></div>
+                </div>
+
+                <!-- Feature Card 4: Arabic First -->
+                <div class="feature-card" data-animation="card-reveal">
+                    <div class="feature-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="var(--color-primary)" stroke-width="2"/>
+                            <text x="12" y="16" text-anchor="middle" fill="var(--color-primary)" font-size="10" font-family="Tajawal, sans-serif" font-weight="bold">ع</text>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">عربي أولاً</h3>
+                    <p class="feature-description">
+                        مصمم خصيصاً للغة العربية مع مراعاة القواعد اللغوية والأسلوب الرسمي
+                    </p>
+                    <div class="feature-glow"></div>
+                </div>
+
+                <!-- Feature Card 5: Review System -->
+                <div class="feature-card" data-animation="card-reveal">
+                    <div class="feature-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 11L12 14L22 4" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">نظام مراجعة متكامل</h3>
+                    <p class="feature-description">
+                        تتبع حالة الخطابات ومراجعتها قبل الإرسال مع تحليل شامل للجودة
+                    </p>
+                    <div class="feature-glow"></div>
+                </div>
+
+                <!-- Feature Card 6: Export -->
+                <div class="feature-card" data-animation="card-reveal">
+                    <div class="feature-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 2V8H20" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 18V12" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 15L12 12L15 15" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">تصدير متعدد</h3>
+                    <p class="feature-description">
+                        تصدير الخطابات بصيغ متعددة (PDF, DOCX) مع الحفاظ على التنسيق الاحترافي
+                    </p>
+                    <div class="feature-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="cta-section" id="cta">
+        <!-- Animated Background -->
+        <div class="cta-bg">
+            <div class="cta-gradient"></div>
+            <div class="cta-particles" id="ctaParticles"></div>
+        </div>
+
+        <div class="cta-container">
+            <div class="cta-content" data-animation="scale-in">
+                <div class="cta-badge">
+                    <img src="/attached_assets/Icons/Colored/SVG/sparkles _icon.svg" alt="" class="cta-badge-icon">
+                    <span>ابدأ رحلتك الآن</span>
+                </div>
+
+                <h2 class="cta-title">
+                    جاهز لإنشاء خطاباتك
+                    <span class="highlight-animated">بذكاء؟</span>
+                </h2>
+
+                <p class="cta-description">
+                    انضم إلى آلاف المستخدمين الذين يثقون في مكتوب لإنشاء خطاباتهم الرسمية.
+                    ابدأ مجاناً اليوم بدون الحاجة لبطاقة ائتمان.
+                </p>
+
+                <div class="cta-buttons">
+                    <a href="/signup" class="btn-cta-primary">
+                        <span>إنشاء حساب مجاني</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="/contact" class="btn-cta-secondary">
+                        تواصل معنا
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 12L11 14L15 10" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>آمن ومحمي</span>
+                    </div>
+                    <div class="trust-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="var(--color-primary)" stroke-width="2"/>
+                            <path d="M12 6V12L16 14" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>دعم على مدار الساعة</span>
+                    </div>
+                    <div class="trust-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>تجربة مجانية كاملة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="landing-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <a href="/landing" class="footer-logo-link">
+                        <img src="/attached_assets/Logo 2/Secondary Logo/Maktoub secondary logo.svg"
+                             alt="Maktoub Logo" class="footer-logo logo-dark">
+                        <img src="/attached_assets/Logo 2/Primary logo/Maktoub primary logo.svg"
+                             alt="Maktoub Logo" class="footer-logo logo-light">
+                    </a>
+                    <p class="footer-tagline">منشئ الخطابات الذكي بالذكاء الاصطناعي</p>
+                </div>
+
+                <!-- Links Grid -->
+                <div class="footer-links-grid">
+                    <div class="footer-links-column">
+                        <h4>المنتج</h4>
+                        <a href="#features">المميزات</a>
+                        <a href="/pricing">الأسعار</a>
+                        <a href="/login">تسجيل الدخول</a>
+                        <a href="/signup">إنشاء حساب</a>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>الشركة</h4>
+                        <a href="/contact">تواصل معنا</a>
+                        <a href="#">عن مكتوب</a>
+                        <a href="#">فريق العمل</a>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>الدعم</h4>
+                        <a href="#">الأسئلة الشائعة</a>
+                        <a href="#">سياسة الخصوصية</a>
+                        <a href="#">شروط الاستخدام</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2025 Maktoub. جميع الحقوق محفوظة لـ SQUAD.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- GSAP Core + Plugins (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+    <!-- Core Modules -->
+    <script src="/src/core/config.js"></script>
+    <script src="/src/core/constants.js"></script>
+    <script src="/src/core/utils.js"></script>
+
+    <!-- Theme Service -->
+    <script src="/src/services/theme.js"></script>
+
+    <!-- Landing Page Animations -->
+    <script src="/src/modules/landing-animations.js"></script>
+</body>
+</html>

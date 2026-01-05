@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة قائمة المستخدمين المصرح لهم - Maktoub</title>
+
+    <!-- Critical: Inline theme script to prevent FOUC (Flash of Unstyled Content) -->
+    <script>
+    (function() {
+        const STORAGE_KEY = 'theme';
+        const DEFAULT_THEME = 'dark';
+        let theme = DEFAULT_THEME;
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'light' || saved === 'dark') {
+                theme = saved;
+            }
+        } catch (e) {
+            // localStorage blocked or unavailable
+        }
+
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('theme-initializing');
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                requestAnimationFrame(function() {
+                    document.documentElement.classList.remove('theme-initializing');
+                });
+            });
+        }
+    })();
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/attached_assets/Favicon/SVG/32x32.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/attached_assets/Favicon/PNG/32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/attached_assets/Favicon/PNG/16x16.png">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="/public/css/themes.css">
+
+    <link rel="stylesheet" href="../src/modules/notifications.css">
+    <link rel="stylesheet" href="../src/modules/mobile-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Core modules -->
+    <script src="../src/core/config.js"></script>
+    <script src="../src/core/constants.js"></script>
+    <script src="../src/core/utils.js"></script>
+
+    <!-- Development mode (REMOVED FOR PRODUCTION) -->
+    <!-- <script src="../src/core/dev-mode.js"></script> -->
+
+    <!-- Theme Service -->
+    <script src="../src/services/theme.js"></script>
+
+    <!-- Services -->
+    <script src="../src/services/auth.js"></script>
+
+    <!-- Guards -->
+    <script src="../src/guards/auth-guard.js"></script>
+
+    <!-- Modules -->
+    <script src="../src/modules/notifications.js"></script>
+    <script src="../src/modules/mobile.js"></script>
+
+    <!-- API Client and Admin Panel -->
+    <script src="../src/services/api.js"></script>
+    <script src="../src/modules/admin-panel.js"></script>
+
+    <!-- Admin Panel Styles -->
+    <link rel="stylesheet" href="../public/css/admin-panel.css">
+    <link rel="stylesheet" href="../css/maktoub-override.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <a href="/" class="logo">
+                    <!-- Dark mode logo (secondary - light colored) -->
+                    <img src="/attached_assets/Logo 2/Secondary Logo/Maktoub secondary logo.svg" alt="Maktoub Logo" class="maktoub-logo logo-dark">
+                    <!-- Light mode logo (primary - dark colored) -->
+                    <img src="/attached_assets/Logo 2/Primary logo/Maktoub primary logo.svg" alt="Maktoub Logo" class="maktoub-logo logo-light">
+                </a>
+                <div class="header-title">
+                    <h1>
+                        <i class="fas fa-shield-alt"></i>
+                        إدارة قائمة المستخدمين المصرح لهم
+                    </h1>
+                    <p>إدارة صلاحيات الوصول إلى التطبيق | المسؤول: <span id="adminEmail">جارٍ التحميل...</span></p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="index" class="back-button">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </a>
+            </div>
+        </div>
+
+        <!-- Message Display -->
+        <div id="messageBox" class="message"></div>
+
+        <!-- Add User Section -->
+        <div class="add-user-section">
+            <h2>
+                <i class="fas fa-user-plus"></i>
+                إضافة مستخدم جديد
+            </h2>
+            <div class="form-group">
+                <div class="input-wrapper" style="flex: 2;">
+                    <label for="newEmail">البريد الإلكتروني <span style="color: red;">*</span></label>
+                    <input
+                        type="email"
+                        id="newEmail"
+                        placeholder="user@moe.gov.sa"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+                <div class="input-wrapper" style="flex: 2;">
+                    <label for="newUsername">الاسم الكامل <span style="color: red;">*</span></label>
+                    <input
+                        type="text"
+                        id="newUsername"
+                        placeholder="محمد أحمد"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+            </div>
+            <div class="form-group" style="margin-top: 15px;">
+                <div class="input-wrapper" style="flex: 2;">
+                    <label for="newPhone">رقم الهاتف</label>
+                    <input
+                        type="tel"
+                        id="newPhone"
+                        placeholder="966551234567"
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="input-wrapper" style="flex: 2;">
+                    <label for="newPassword">كلمة المرور <span style="color: red;">*</span></label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="6 أحرف على الأقل"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+            </div>
+            <div class="form-group" style="margin-top: 15px;">
+                <div class="input-wrapper">
+                    <label for="newRole">الدور</label>
+                    <select id="newRole">
+                        <option value="user">مستخدم</option>
+                        <option value="admin">مسؤول</option>
+                    </select>
+                </div>
+                <div class="input-wrapper">
+                    <label for="newStatus">الحالة</label>
+                    <select id="newStatus">
+                        <option value="inactive">غير نشط</option>
+                        <option value="active">نشط</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="createUserBtn">
+                    <i class="fas fa-plus"></i>
+                    إضافة مستخدم
+                </button>
+            </div>
+        </div>
+
+        <!-- Whitelist Table -->
+        <div class="whitelist-section">
+            <div class="section-header">
+                <h2>القائمة الحالية (<span id="userCount">0</span> مستخدم)</h2>
+                <button class="btn btn-secondary" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    تحديث
+                </button>
+            </div>
+
+            <div id="tableContainer">
+                <!-- Loading state -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>جارٍ تحميل القائمة...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>التعليمات</h3>
+            <ul>
+                <li>فقط المستخدمون الموجودون في القائمة بحالة "نشط" يمكنهم الوصول إلى التطبيق</li>
+                <li>المستخدمون المسؤولون يمكنهم إدارة القائمة ولديهم صلاحيات إضافية</li>
+                <li>المستخدمون العاديون لديهم صلاحيات الوصول الأساسية للتطبيق</li>
+                <li>لا يمكنك حذف نفسك من القائمة</li>
+            </ul>
+        </div>
+
+        <!-- Edit User Modal -->
+        <div id="editModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>
+                        <i class="fas fa-user-edit"></i>
+                        تعديل بيانات المستخدم
+                    </h2>
+                    <button class="close-modal" aria-label="إغلاق">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <div class="input-wrapper" style="flex: 2;">
+                            <label for="editEmail">البريد الإلكتروني</label>
+                            <input
+                                type="email"
+                                id="editEmail"
+                                placeholder="user@moe.gov.sa"
+                                autocomplete="off"
+                                readonly
+                            >
+                        </div>
+                        <div class="input-wrapper" style="flex: 2;">
+                            <label for="editUsername">الاسم الكامل</label>
+                            <input
+                                type="text"
+                                id="editUsername"
+                                placeholder="محمد أحمد"
+                                autocomplete="off"
+                            >
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <div class="input-wrapper" style="flex: 2;">
+                            <label for="editPhone">رقم الهاتف</label>
+                            <input
+                                type="tel"
+                                id="editPhone"
+                                placeholder="966551234567"
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div class="input-wrapper" style="flex: 2;">
+                            <label for="editPassword">كلمة المرور الجديدة</label>
+                            <input
+                                type="password"
+                                id="editPassword"
+                                placeholder="اتركه فارغاً إذا لم تريد التغيير"
+                                autocomplete="new-password"
+                            >
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <div class="input-wrapper">
+                            <label for="editRole">الدور</label>
+                            <select id="editRole">
+                                <option value="user">مستخدم</option>
+                                <option value="admin">مسؤول</option>
+                            </select>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="editStatus">الحالة</label>
+                            <select id="editStatus">
+                                <option value="inactive">غير نشط</option>
+                                <option value="active">نشط</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary close-modal">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                    <button class="btn btn-primary" id="updateUserBtn">
+                        <i class="fas fa-save"></i>
+                        حفظ التغييرات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="copyright">© 2025 Maktoub. All rights reserved to SQUAD.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize admin email display from auth service
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = AuthService.getCurrentUser();
+            const adminEmailElement = document.getElementById('adminEmail');
+
+            if (adminEmailElement && user && user.email) {
+                adminEmailElement.textContent = user.email;
+            }
+        });
+    </script>
+</body>
+</html>

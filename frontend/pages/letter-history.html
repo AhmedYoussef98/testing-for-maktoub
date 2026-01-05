@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل الخطابات - Maktoub</title>
+
+    <!-- Critical: Inline theme script to prevent FOUC (Flash of Unstyled Content) -->
+    <script>
+    (function() {
+        const STORAGE_KEY = 'theme';
+        const DEFAULT_THEME = 'dark';
+        let theme = DEFAULT_THEME;
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'light' || saved === 'dark') {
+                theme = saved;
+            }
+        } catch (e) {
+            // localStorage blocked or unavailable
+        }
+
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('theme-initializing');
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                requestAnimationFrame(function() {
+                    document.documentElement.classList.remove('theme-initializing');
+                });
+            });
+        }
+    })();
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/attached_assets/Favicon/SVG/32x32.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/attached_assets/Favicon/PNG/32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/attached_assets/Favicon/PNG/16x16.png">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="/public/css/themes.css">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="/public/css/dashboard.css">
+    <!-- Letter History CSS -->
+    <link rel="stylesheet" href="/public/css/letter-history.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <div class="letter-history-page">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <a href="/" class="navbar-logo">
+                    <!-- Dark mode logo (secondary - light colored) -->
+                    <img src="/attached_assets/Logo 2/Secondary Logo/Maktoub secondary logo.svg" alt="Maktoub Logo" class="logo-image logo-dark">
+                    <!-- Light mode logo (primary - dark colored) -->
+                    <img src="/attached_assets/Logo 2/Primary logo/Maktoub primary logo.svg" alt="Maktoub Logo" class="logo-image logo-light">
+                </a>
+
+                <div class="navbar-links">
+                    <a href="/create-letter" class="nav-link">إنشاء خطاب جديد</a>
+                    <a href="/letter-history" class="nav-link active">سجل الخطابات</a>
+                    <a href="/review-letters" class="nav-link">مراجعة خطاب</a>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <!-- Profile Container - Will be populated by auth-guard.js -->
+                    <div id="profile-container" class="navbar-profile">
+                        <div class="avatar">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="avatar-icon" width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                <circle cx="12" cy="9" r="3" fill="currentColor"/>
+                                <path d="M6 18c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="profile-name">جاري التحميل...</span>
+                        <svg class="chevron-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M5.29289 7.29289C5.68342 6.90237 6.31658 6.90237 6.70711 7.29289L10 10.5858L13.2929 7.29289C13.6834 6.90237 14.3166 6.90237 14.7071 7.29289C15.0976 7.68342 15.0976 8.31658 14.7071 8.70711L10.7071 12.7071C10.3166 13.0976 9.68342 13.0976 9.29289 12.7071L5.29289 8.70711C4.90237 8.31658 4.90237 7.68342 5.29289 7.29289Z" fill="#A0ECDC"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Title -->
+            <h1 class="page-title">سجل الخطابات</h1>
+
+            <!-- Statistics Cards -->
+            <div class="stats-container">
+                <!-- Total Letters -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <img src="/attached_assets/Icons/اجمالي الخطابات.png" alt="إجمالي الخطابات">
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="total-letters">0</div>
+                        <div class="stat-label">إجمالي الخطابات</div>
+                    </div>
+                </div>
+
+                <!-- Pending Review -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <img src="/attached_assets/Icons/في انتظار المراجعة.png" alt="في انتظار المراجعة">
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="pending-review">0</div>
+                        <div class="stat-label">في انتظار المراجعة</div>
+                    </div>
+                </div>
+
+                <!-- Ready to Send -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <img src="/attached_assets/Icons/جاهز للارسال.png" alt="جاهز للإرسال">
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="ready-to-send">0</div>
+                        <div class="stat-label">جاهز للإرسال</div>
+                    </div>
+                </div>
+
+                <!-- This Month -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <img src="/attached_assets/Icons/هذا الشهر.png" alt="هذا الشهر">
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="this-month">0</div>
+                        <div class="stat-label">هذا الشهر</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters and Actions -->
+            <div class="filters-section">
+                <div class="filter-left">
+                    <div class="search-box">
+                        <img src="/attached_assets/New_Icons/Search.svg" alt="" width="20" height="20" style="filter: var(--icon-filter);">
+                        <input type="text" id="search-input" placeholder="ابحث عن المستلم أو الرقم المرجعي أو الكاتب...">
+                    </div>
+                </div>
+
+                <div class="filter-right">
+                    <div class="filter-dropdown" id="status-dropdown">
+                        <button class="dropdown-btn">
+                            <span>جميع حالات المراجعة</span>
+                            <img src="/attached_assets/New_Icons/Chevron down.svg" alt="" width="16" height="16" style="filter: var(--icon-filter);">
+                        </button>
+                    </div>
+
+                    <div class="filter-dropdown" id="type-dropdown">
+                        <button class="dropdown-btn">
+                            <span>جميع أنواع الخطابات</span>
+                            <img src="/attached_assets/New_Icons/Chevron down.svg" alt="" width="16" height="16" style="filter: var(--icon-filter);">
+                        </button>
+                    </div>
+
+                    <div class="filter-dropdown" id="sort-dropdown">
+                        <button class="dropdown-btn">
+                            <span>التاريخ الأحدث أولاً</span>
+                            <img src="/attached_assets/New_Icons/Chevron down.svg" alt="" width="16" height="16" style="filter: var(--icon-filter);">
+                        </button>
+                    </div>
+
+                    <button class="export-btn" id="export-btn">
+                        <img src="/attached_assets/New_Icons/External link.svg" alt="" width="16" height="16" style="filter: var(--icon-filter);">
+                        <span>تصدير الكل</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table class="letters-table">
+                    <thead>
+                        <tr>
+                            <th>الرقم المرجعي</th>
+                            <th>التاريخ</th>
+                            <th>نوع الخطاب</th>
+                            <th>المراجعة</th>
+                            <th>الإرسال</th>
+                            <th>المستلم</th>
+                            <th>الموضوع</th>
+                            <th>المراجع</th>
+                            <th>الملاحظات</th>
+                            <th>الكاتب</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="letters-tbody">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+                <div class="pagination-info" id="pagination-info">
+                    صفحة 1 من 1 (6 خطاب)
+                </div>
+
+                <div class="pagination-controls" id="pagination-controls">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <div class="items-per-page">
+                    <label>عدد العناصر في الصفحة</label>
+                    <select id="items-per-page">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <p class="copyright">© 2025 Maktoub. All rights reserved to SQUAD.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="delete-modal-overlay" id="deleteModalOverlay">
+        <div class="delete-modal">
+            <!-- Icon -->
+            <div class="delete-modal-icon">
+                <img src="/attached_assets/Exclamation.svg" alt="تحذير">
+            </div>
+
+            <!-- Content -->
+            <div class="delete-modal-content">
+                <h2 class="delete-modal-title">حذف الخطاب</h2>
+                <p class="delete-modal-message">هل أنت متأكد أنك تريد حذف الخطاب؟ سيتم حذف جميع البيانات نهائياً</p>
+            </div>
+
+            <!-- Actions -->
+            <div class="delete-modal-actions">
+                <button class="delete-modal-btn delete-modal-btn-confirm" id="confirmDeleteBtn">
+                    حذف
+                </button>
+                <button class="delete-modal-btn delete-modal-btn-cancel" id="cancelDeleteBtn">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts - Load in specific order -->
+    <!-- Core modules first -->
+    <script src="/src/core/config.js"></script>
+    <script src="/src/core/constants.js"></script>
+    <script src="/src/core/utils.js"></script>
+
+    <!-- Development mode (REMOVED FOR PRODUCTION) -->
+    <!-- <script src="/src/core/dev-mode.js"></script> -->
+
+    <!-- Theme Service -->
+    <script src="/src/services/theme.js"></script>
+
+    <!-- API Service -->
+    <script src="/src/services/api.js"></script>
+
+    <!-- Feature modules -->
+    <script src="/src/modules/notifications.js"></script>
+
+    <!-- Guards - Authentication guard will populate profile -->
+    <script src="/src/guards/auth-guard.js"></script>
+
+    <!-- Page-specific module -->
+    <script src="/src/modules/letter-history.js"></script>
+</body>
+</html>

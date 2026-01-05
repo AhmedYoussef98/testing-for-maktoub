@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تواصل معنا - مكتوب. نحن هنا لمساعدتك والإجابة على استفساراتك.">
+    <meta name="keywords" content="تواصل, دعم, مساعدة, مكتوب, خطابات">
+    <title>تواصل معنا - مكتوب</title>
+
+    <!-- Critical: Inline theme script to prevent FOUC -->
+    <script>
+    (function() {
+        const STORAGE_KEY = 'theme';
+        const DEFAULT_THEME = 'dark';
+        let theme = DEFAULT_THEME;
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'light' || saved === 'dark') {
+                theme = saved;
+            }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('theme-initializing');
+        const darkBg = '#102320';
+        const lightBg = '#F3F4F6';
+        document.documentElement.style.backgroundColor = theme === 'dark' ? darkBg : lightBg;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                requestAnimationFrame(function() {
+                    document.documentElement.classList.remove('theme-initializing');
+                    document.documentElement.style.backgroundColor = '';
+                });
+            });
+        }
+    })();
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/attached_assets/Favicon/SVG/32x32.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/attached_assets/Favicon/PNG/32x32.png">
+
+    <!-- CSS Loading Order -->
+    <link rel="stylesheet" href="/public/css/output.css">
+    <link rel="stylesheet" href="/public/css/themes.css">
+    <link rel="stylesheet" href="/public/css/landing.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Additional styles for advanced effects -->
+    <style>
+        /* Gradient Blob Animations */
+        .gradient-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+            will-change: transform;
+        }
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+            top: 10%;
+            right: -10%;
+        }
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(160, 236, 220, 0.6) 0%, transparent 70%);
+            bottom: 20%;
+            left: -5%;
+        }
+        .blob-3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+            top: 50%;
+            left: 30%;
+        }
+
+        /* Floating Elements Container */
+        .contact-floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .contact-float {
+            position: absolute;
+            opacity: 0.7;
+            will-change: transform;
+        }
+        .contact-float svg {
+            width: 100%;
+            height: 100%;
+        }
+        .cfloat-1 { top: 15%; right: 8%; width: 60px; height: 60px; }
+        .cfloat-2 { top: 60%; left: 5%; width: 50px; height: 50px; }
+        .cfloat-3 { bottom: 20%; right: 15%; width: 45px; height: 45px; }
+        .cfloat-4 { top: 35%; left: 10%; width: 40px; height: 40px; }
+        .cfloat-5 { bottom: 35%; left: 20%; width: 35px; height: 35px; }
+
+        /* Particle System */
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        /* 3D Tilt Card Styles */
+        .contact-info-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .card-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            opacity: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(30, 168, 150, 0.3), transparent 60%);
+            transition: opacity 0.3s ease;
+        }
+        .contact-info-card:hover .card-glow {
+            opacity: 1;
+        }
+
+        /* Magnetic Button */
+        .btn-contact-submit {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            pointer-events: none;
+        }
+
+        /* Scroll Progress Indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light, #67E1CB));
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        /* Split Text Animation */
+        .split-char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(50px) rotateX(-90deg);
+        }
+        .split-word {
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        /* Enhanced Form Field Styles */
+        .form-group-enhanced {
+            position: relative;
+        }
+        .form-label-float {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+            padding: 0 4px;
+        }
+        .form-input:focus ~ .form-label-float,
+        .form-input:not(:placeholder-shown) ~ .form-label-float {
+            top: 0;
+            font-size: 12px;
+            color: var(--color-primary);
+            background: var(--bg-card);
+        }
+        .form-textarea ~ .form-label-float {
+            top: 24px;
+            transform: none;
+        }
+        .form-textarea:focus ~ .form-label-float,
+        .form-textarea:not(:placeholder-shown) ~ .form-label-float {
+            top: -8px;
+            font-size: 12px;
+            color: var(--color-primary);
+            background: var(--bg-card);
+        }
+
+        /* Animated Border */
+        .input-border-anim {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+        .form-input:focus ~ .input-border-anim {
+            width: 100%;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Shimmer Effect on Highlight Text */
+        .shimmer-text {
+            background: linear-gradient(
+                90deg,
+                var(--color-primary) 0%,
+                var(--color-primary-light, #67E1CB) 50%,
+                var(--color-primary) 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+    </style>
+</head>
+<body class="font-janna overflow-x-hidden" style="background: var(--bg-primary);">
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="landing-nav" id="mainNav">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="/landing" class="nav-logo">
+                <img src="/attached_assets/Logo 2/Secondary Logo/Maktoub secondary logo.svg"
+                     alt="Maktoub Logo" class="logo-image logo-dark">
+                <img src="/attached_assets/Logo 2/Primary logo/Maktoub primary logo.svg"
+                     alt="Maktoub Logo" class="logo-image logo-light">
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="nav-links">
+                <a href="/landing#features" class="nav-link">المميزات</a>
+                <a href="/pricing" class="nav-link">الأسعار</a>
+                <a href="/contact" class="nav-link active">تواصل معنا</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="nav-actions">
+                <a href="/signup" class="btn-primary-nav">ابدأ مجاناً</a>
+                <a href="/login" class="btn-outline">تسجيل الدخول</a>
+                <button onclick="ThemeService.toggleTheme()" class="theme-toggle" aria-label="تبديل الوضع">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7Z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="/landing#features" class="mobile-nav-link">المميزات</a>
+            <a href="/pricing" class="mobile-nav-link">الأسعار</a>
+            <a href="/contact" class="mobile-nav-link">تواصل معنا</a>
+            <div class="mobile-menu-actions">
+                <button onclick="ThemeService.toggleTheme()" class="mobile-theme-toggle" aria-label="تبديل الوضع">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"/>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7Z"/>
+                    </svg>
+                    <span>تبديل الوضع</span>
+                </button>
+                <a href="/login" class="btn-outline">تسجيل الدخول</a>
+                <a href="/signup" class="btn-primary-nav">ابدأ مجاناً</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== CONTACT HERO SECTION ==================== -->
+    <section class="contact-hero" id="contactHero">
+        <!-- Animated Gradient Blobs -->
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+        <div class="gradient-blob blob-3"></div>
+
+        <!-- Background Pattern -->
+        <div class="contact-hero-bg">
+            <div class="contact-bg-gradient"></div>
+            <div class="contact-bg-pattern"></div>
+        </div>
+
+        <!-- Floating Decorative Elements -->
+        <div class="contact-floating-elements">
+            <!-- Email Icon -->
+            <div class="contact-float cfloat-1">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="var(--color-primary)" stroke-width="2"/>
+                    <path d="M22 6L12 13L2 6" stroke="var(--color-primary)" stroke-width="2"/>
+                </svg>
+            </div>
+            <!-- Chat Bubble -->
+            <div class="contact-float cfloat-2">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M21 11.5C21.0034 12.8199 20.6951 14.1219 20.1 15.3C19.3944 16.7118 18.3098 17.8992 16.9674 18.7293C15.6251 19.5594 14.0782 19.9994 12.5 20C11.1801 20.0035 9.87812 19.6951 8.7 19.1L3 21L4.9 15.3C4.30493 14.1219 3.99656 12.8199 4 11.5C4.00061 9.92179 4.44061 8.37488 5.27072 7.03258C6.10083 5.69028 7.28825 4.6056 8.7 3.90003C9.87812 3.30496 11.1801 2.99659 12.5 3.00003H13C15.0843 3.11502 17.053 3.99479 18.5291 5.47089C20.0052 6.94699 20.885 8.91568 21 11V11.5Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <!-- Sparkles -->
+            <div class="contact-float cfloat-3">
+                <svg viewBox="0 0 24 24" fill="var(--color-primary)">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+            </div>
+            <!-- Phone -->
+            <div class="contact-float cfloat-4">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M22 16.92V19.92C22 20.48 21.56 20.93 21 20.99C20.7 21.02 20.4 21 20.1 20.93C17.25 20.4 14.53 19.22 12.15 17.47C9.93 15.85 8.05 13.87 6.53 11.56C4.89 9.08 3.79 6.27 3.32 3.33C3.27 3.02 3.25 2.7 3.27 2.39C3.34 1.79 3.84 1.34 4.44 1.35H7.44C7.92 1.34 8.35 1.63 8.52 2.08C8.72 2.63 8.89 3.2 9.02 3.77C9.16 4.4 9.02 5.05 8.64 5.56L7.5 7C8.85 9.18 10.66 11.08 12.75 12.5L14.08 11.24C14.53 10.82 15.16 10.65 15.78 10.78C16.31 10.89 16.84 11.04 17.35 11.23C17.81 11.39 18.12 11.83 18.12 12.32V15.32C18.12 15.86 17.73 16.32 17.2 16.4C16.87 16.45 16.53 16.47 16.2 16.45" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <!-- Location Pin -->
+            <div class="contact-float cfloat-5">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z" stroke="var(--color-primary)" stroke-width="2"/>
+                    <circle cx="12" cy="10" r="3" stroke="var(--color-primary)" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Particle System Container -->
+        <div class="particles-container" id="particlesContainer"></div>
+
+        <div class="contact-hero-content">
+            <span class="section-badge contact-badge">تواصل معنا</span>
+            <h1 class="contact-hero-title" id="heroTitle">
+                <span class="title-word">نحن</span>
+                <span class="title-word">هنا</span>
+                <span class="title-word highlight shimmer-text">لمساعدتك</span>
+            </h1>
+            <p class="contact-hero-description" id="heroDescription">
+                لديك سؤال أو استفسار؟ فريقنا جاهز للإجابة على جميع أسئلتك ومساعدتك في أي وقت
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT CONTENT SECTION ==================== -->
+    <section class="contact-section" id="contactSection">
+        <div class="contact-container">
+            <!-- Contact Info Cards with 3D Tilt -->
+            <div class="contact-info-grid">
+                <!-- Email Card -->
+                <div class="contact-info-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="contact-info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 6L12 13L2 6" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-info-title">البريد الإلكتروني</h3>
+                    <p class="contact-info-text">support@maktoub.ai</p>
+                    <a href="mailto:support@maktoub.ai" class="contact-info-link">أرسل بريداً</a>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="contact-info-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="contact-info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 16.92V19.92C22.0011 20.1985 21.9441 20.4742 21.8325 20.7293C21.7209 20.9845 21.5573 21.2136 21.3521 21.4019C21.1468 21.5901 20.9046 21.7335 20.6407 21.8227C20.3769 21.9119 20.0974 21.9451 19.82 21.92C16.7428 21.5856 13.787 20.5341 11.19 18.85C8.77383 17.3147 6.72534 15.2662 5.19 12.85C3.49998 10.2412 2.44824 7.27099 2.12 4.18C2.09501 3.90347 2.12787 3.62476 2.2165 3.36162C2.30513 3.09849 2.44757 2.85669 2.63477 2.65162C2.82196 2.44655 3.04981 2.28271 3.30379 2.17052C3.55778 2.05833 3.83234 2.00026 4.11 2H7.11C7.5953 1.99522 8.06579 2.16708 8.43376 2.48353C8.80173 2.79999 9.04208 3.23945 9.11 3.72C9.23662 4.68007 9.47145 5.62273 9.81 6.53C9.94454 6.88792 9.97366 7.27691 9.89391 7.65088C9.81415 8.02485 9.62886 8.36811 9.36 8.64L8.09 9.91C9.51356 12.4135 11.5865 14.4864 14.09 15.91L15.36 14.64C15.6319 14.3711 15.9752 14.1858 16.3491 14.1061C16.7231 14.0263 17.1121 14.0555 17.47 14.19C18.3773 14.5286 19.3199 14.7634 20.28 14.89C20.7658 14.9585 21.2094 15.2032 21.5265 15.5775C21.8437 15.9518 22.0122 16.4296 22 16.92Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-info-title">الهاتف</h3>
+                    <p class="contact-info-text" dir="ltr">+966 50 000 0000</p>
+                    <a href="tel:+966500000000" class="contact-info-link">اتصل بنا</a>
+                </div>
+
+                <!-- Location Card -->
+                <div class="contact-info-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="contact-info-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="contact-info-title">الموقع</h3>
+                    <p class="contact-info-text">الرياض، المملكة العربية السعودية</p>
+                    <span class="contact-info-link">مكتب افتراضي</span>
+                </div>
+            </div>
+
+            <!-- Contact Form Section -->
+            <div class="contact-form-wrapper" data-animation="fade-up">
+                <div class="contact-form-header">
+                    <h2 class="contact-form-title">أرسل لنا رسالة</h2>
+                    <p class="contact-form-subtitle">سنرد عليك في أقرب وقت ممكن</p>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group form-group-enhanced">
+                            <input type="text" id="name" name="name" class="form-input" placeholder=" " required>
+                            <label for="name" class="form-label-float">الاسم الكامل</label>
+                            <div class="input-border-anim"></div>
+                        </div>
+                        <div class="form-group form-group-enhanced">
+                            <input type="email" id="email" name="email" class="form-input" placeholder=" " required>
+                            <label for="email" class="form-label-float">البريد الإلكتروني</label>
+                            <div class="input-border-anim"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" class="form-label">الموضوع</label>
+                        <select id="subject" name="subject" class="form-input form-select" required>
+                            <option value="" disabled selected>اختر موضوع الرسالة</option>
+                            <option value="general">استفسار عام</option>
+                            <option value="support">دعم فني</option>
+                            <option value="sales">المبيعات والأسعار</option>
+                            <option value="partnership">الشراكات</option>
+                            <option value="feedback">اقتراحات وملاحظات</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-group-enhanced">
+                        <textarea id="message" name="message" class="form-input form-textarea" placeholder=" " rows="6" required></textarea>
+                        <label for="message" class="form-label-float">الرسالة</label>
+                        <div class="input-border-anim"></div>
+                    </div>
+
+                    <button type="submit" class="btn-contact-submit magnetic-btn" id="submitBtn">
+                        <span class="btn-text">إرسال الرسالة</span>
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <svg class="btn-spinner" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="31.4 31.4" stroke-dashoffset="0">
+                                <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Success Message -->
+                <div class="form-success-message" id="successMessage">
+                    <div class="success-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 4L12 14.01L9 11.01" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="success-title">تم إرسال رسالتك بنجاح!</h3>
+                    <p class="success-text">شكراً لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.</p>
+                    <button type="button" class="btn-send-another" onclick="resetContactForm()">إرسال رسالة أخرى</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section class="faq-section" id="faqSection">
+        <div class="faq-container">
+            <div class="section-header" data-animation="fade-up">
+                <span class="section-badge">الأسئلة الشائعة</span>
+                <h2 class="section-title">
+                    هل لديك <span class="highlight shimmer-text">سؤال؟</span>
+                </h2>
+                <p class="section-description">
+                    إليك إجابات على أكثر الأسئلة شيوعاً
+                </p>
+            </div>
+
+            <div class="faq-grid">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item" data-animation="card-reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>كيف يمكنني إنشاء حساب؟</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>يمكنك إنشاء حساب مجاني بسهولة من خلال النقر على زر "ابدأ مجاناً" في أعلى الصفحة، ثم ملء البيانات المطلوبة. ستتمكن من البدء في استخدام مكتوب فوراً بعد التسجيل.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item" data-animation="card-reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل الخدمة مجانية؟</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>نعم، نقدم خطة مجانية تتيح لك إنشاء عدد محدود من الخطابات شهرياً. كما نقدم خطط مدفوعة للمستخدمين الذين يحتاجون إلى ميزات إضافية وعدد أكبر من الخطابات.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item" data-animation="card-reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل بياناتي آمنة؟</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>نعم، نحن نأخذ أمان بياناتك على محمل الجد. نستخدم تشفير SSL وأحدث معايير الأمان لحماية معلوماتك. لا نشارك بياناتك مع أي طرف ثالث.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item" data-animation="card-reveal">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>كيف يمكنني التواصل مع الدعم الفني؟</span>
+                        <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>يمكنك التواصل معنا من خلال نموذج الاتصال في هذه الصفحة، أو عبر البريد الإلكتروني support@maktoub.ai. فريق الدعم متاح على مدار الساعة للإجابة على استفساراتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="landing-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <a href="/landing" class="footer-logo-link">
+                        <img src="/attached_assets/Logo 2/Secondary Logo/Maktoub secondary logo.svg"
+                             alt="Maktoub Logo" class="footer-logo logo-dark">
+                        <img src="/attached_assets/Logo 2/Primary logo/Maktoub primary logo.svg"
+                             alt="Maktoub Logo" class="footer-logo logo-light">
+                    </a>
+                    <p class="footer-tagline">منشئ الخطابات الذكي بالذكاء الاصطناعي</p>
+                </div>
+
+                <!-- Links Grid -->
+                <div class="footer-links-grid">
+                    <div class="footer-links-column">
+                        <h4>المنتج</h4>
+                        <a href="/landing#features">المميزات</a>
+                        <a href="/pricing">الأسعار</a>
+                        <a href="/login">تسجيل الدخول</a>
+                        <a href="/signup">إنشاء حساب</a>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>الشركة</h4>
+                        <a href="/contact">تواصل معنا</a>
+                        <a href="#">عن مكتوب</a>
+                        <a href="#">فريق العمل</a>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>الدعم</h4>
+                        <a href="#faqSection">الأسئلة الشائعة</a>
+                        <a href="#">سياسة الخصوصية</a>
+                        <a href="#">شروط الاستخدام</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2025 Maktoub. جميع الحقوق محفوظة لـ SQUAD.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- GSAP Core + Plugins (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+    <!-- Core Modules -->
+    <script src="/src/core/config.js"></script>
+    <script src="/src/core/constants.js"></script>
+    <script src="/src/core/utils.js"></script>
+
+    <!-- Theme Service -->
+    <script src="/src/services/theme.js"></script>
+
+    <!-- Advanced Contact Page Animations -->
+    <script>
+    /**
+     * Contact Page - Advanced GSAP Animations
+     * Features: Floating elements, 3D tilt, magnetic buttons, particles, split text
+     */
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Register GSAP plugins
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+        // ==================== SCROLL PROGRESS INDICATOR ====================
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        });
+
+        // ==================== NAVIGATION ====================
+        const nav = document.getElementById('mainNav');
+        ScrollTrigger.create({
+            start: 'top -80',
+            onUpdate: (self) => {
+                if (self.scroll() > 80) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // Initial nav animation
+        gsap.from('.nav-logo, .nav-links .nav-link, .nav-actions > *', {
+            y: -30,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            delay: 0.3,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity'
+        });
+
+        // ==================== ANIMATED GRADIENT BLOBS ====================
+        gsap.to('.blob-1', {
+            x: 100,
+            y: 50,
+            scale: 1.2,
+            duration: 8,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+        gsap.to('.blob-2', {
+            x: -80,
+            y: -60,
+            scale: 0.8,
+            duration: 10,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 2
+        });
+        gsap.to('.blob-3', {
+            x: 60,
+            y: 80,
+            scale: 1.3,
+            duration: 12,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 4
+        });
+
+        // ==================== FLOATING ELEMENTS ANIMATION ====================
+        // Email icon
+        gsap.to('.cfloat-1', {
+            y: -25,
+            x: 15,
+            rotation: 10,
+            duration: 4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+        // Chat bubble
+        gsap.to('.cfloat-2', {
+            y: 20,
+            x: -12,
+            rotation: -8,
+            duration: 5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 0.5
+        });
+        // Sparkles
+        gsap.to('.cfloat-3', {
+            y: -18,
+            x: -10,
+            rotation: 15,
+            scale: 1.1,
+            duration: 3.5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 1
+        });
+        // Phone
+        gsap.to('.cfloat-4', {
+            y: 15,
+            x: 8,
+            rotation: -6,
+            duration: 4.5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 1.5
+        });
+        // Location
+        gsap.to('.cfloat-5', {
+            y: -12,
+            x: 10,
+            rotation: 8,
+            duration: 5.5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 2
+        });
+
+        // ==================== PARTICLE SYSTEM ====================
+        const particlesContainer = document.getElementById('particlesContainer');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.width = (Math.random() * 4 + 2) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+
+            // Animate each particle
+            gsap.to(particle, {
+                y: -100 - Math.random() * 200,
+                x: (Math.random() - 0.5) * 100,
+                opacity: 0.6,
+                duration: 3 + Math.random() * 4,
+                repeat: -1,
+                delay: Math.random() * 3,
+                ease: 'none',
+                onRepeat: function() {
+                    gsap.set(particle, {
+                        y: 0,
+                        x: 0,
+                        opacity: 0
+                    });
+                }
+            });
+        }
+
+        // ==================== SPLIT TEXT ANIMATION ====================
+        const heroTitle = document.getElementById('heroTitle');
+        const words = heroTitle.querySelectorAll('.title-word');
+
+        const heroTl = gsap.timeline({ delay: 0.6 });
+
+        // Badge animation
+        heroTl.from('.contact-badge', {
+            y: 30,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'back.out(1.7)'
+        });
+
+        // Word by word animation with 3D rotation
+        words.forEach((word, index) => {
+            heroTl.from(word, {
+                y: 80,
+                opacity: 0,
+                rotationX: -90,
+                transformOrigin: 'center bottom',
+                duration: 0.8,
+                ease: 'back.out(1.4)'
+            }, `-=${index > 0 ? 0.5 : 0}`);
+        });
+
+        // Description typewriter-like effect
+        heroTl.from('.contact-hero-description', {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power2.out'
+        }, '-=0.3');
+
+        // ==================== 3D TILT EFFECT ON CARDS ====================
+        const tiltCards = document.querySelectorAll('[data-tilt]');
+
+        tiltCards.forEach(card => {
+            const glow = card.querySelector('.card-glow');
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                gsap.to(card, {
+                    rotateX: rotateX,
+                    rotateY: rotateY,
+                    duration: 0.5,
+                    ease: 'power2.out',
+                    transformPerspective: 1000
+                });
+
+                // Update glow position
+                if (glow) {
+                    const percentX = (x / rect.width) * 100;
+                    const percentY = (y / rect.height) * 100;
+                    glow.style.setProperty('--mouse-x', percentX + '%');
+                    glow.style.setProperty('--mouse-y', percentY + '%');
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    rotateX: 0,
+                    rotateY: 0,
+                    duration: 0.5,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // Cards scroll animation
+        gsap.from('.contact-info-card', {
+            scrollTrigger: {
+                trigger: '.contact-info-grid',
+                start: 'top 85%'
+            },
+            y: 80,
+            opacity: 0,
+            rotationY: 15,
+            duration: 1,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+
+        // ==================== MAGNETIC BUTTON EFFECT ====================
+        const magneticBtns = document.querySelectorAll('.magnetic-btn');
+
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                gsap.to(btn, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.5,
+                    ease: 'elastic.out(1, 0.3)'
+                });
+            });
+
+            // Ripple effect on click
+            btn.addEventListener('click', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const ripple = document.createElement('div');
+                ripple.className = 'btn-ripple';
+                ripple.style.left = (e.clientX - rect.left) + 'px';
+                ripple.style.top = (e.clientY - rect.top) + 'px';
+                btn.appendChild(ripple);
+
+                gsap.to(ripple, {
+                    scale: 4,
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: 'power2.out',
+                    onComplete: () => ripple.remove()
+                });
+            });
+        });
+
+        // ==================== FORM ANIMATIONS ====================
+        const formWrapper = document.querySelector('.contact-form-wrapper');
+        gsap.from(formWrapper, {
+            scrollTrigger: {
+                trigger: formWrapper,
+                start: 'top 85%'
+            },
+            y: 80,
+            opacity: 0,
+            scale: 0.95,
+            duration: 1,
+            ease: 'power3.out'
+        });
+
+        // Form input focus animations
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', () => {
+                gsap.to(input, {
+                    boxShadow: '0 0 0 4px rgba(30, 168, 150, 0.15)',
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            input.addEventListener('blur', () => {
+                gsap.to(input, {
+                    boxShadow: 'none',
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // ==================== FAQ SECTION ====================
+        gsap.from('.faq-section .section-header', {
+            scrollTrigger: {
+                trigger: '.faq-section',
+                start: 'top 85%'
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.faq-item', {
+            scrollTrigger: {
+                trigger: '.faq-grid',
+                start: 'top 85%'
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.15,
+            ease: 'power2.out'
+        });
+
+        // ==================== MOBILE MENU ====================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+
+                if (mobileMenu.classList.contains('active')) {
+                    gsap.from('.mobile-nav-link, .mobile-menu-actions > *', {
+                        x: 30,
+                        opacity: 0,
+                        duration: 0.4,
+                        stagger: 0.1,
+                        ease: 'power2.out'
+                    });
+                }
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // ==================== SMOOTH SCROLL ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                const href = anchor.getAttribute('href');
+                if (href === '#') return;
+
+                e.preventDefault();
+                const target = document.querySelector(href);
+
+                if (target) {
+                    gsap.to(window, {
+                        duration: 1,
+                        scrollTo: {
+                            y: target,
+                            offsetY: 80
+                        },
+                        ease: 'power3.inOut'
+                    });
+                }
+            });
+        });
+    });
+
+    // ==================== FAQ TOGGLE WITH ELASTIC ANIMATION ====================
+    function toggleFaq(button) {
+        const faqItem = button.parentElement;
+        const answer = faqItem.querySelector('.faq-answer');
+        const icon = button.querySelector('.faq-icon');
+        const isOpen = faqItem.classList.contains('active');
+
+        // Close all other FAQs
+        document.querySelectorAll('.faq-item.active').forEach(item => {
+            if (item !== faqItem) {
+                item.classList.remove('active');
+                gsap.to(item.querySelector('.faq-answer'), {
+                    height: 0,
+                    opacity: 0,
+                    duration: 0.4,
+                    ease: 'power2.inOut'
+                });
+                // Morph icon back to plus
+                gsap.to(item.querySelector('.faq-icon'), {
+                    rotation: 0,
+                    duration: 0.4,
+                    ease: 'power2.inOut'
+                });
+            }
+        });
+
+        // Toggle current FAQ with elastic animation
+        if (isOpen) {
+            faqItem.classList.remove('active');
+            gsap.to(answer, {
+                height: 0,
+                opacity: 0,
+                duration: 0.4,
+                ease: 'power2.inOut'
+            });
+            gsap.to(icon, {
+                rotation: 0,
+                duration: 0.4,
+                ease: 'back.out(1.7)'
+            });
+        } else {
+            faqItem.classList.add('active');
+            gsap.set(answer, { height: 'auto', opacity: 1 });
+            const height = answer.offsetHeight;
+            gsap.fromTo(answer,
+                { height: 0, opacity: 0 },
+                { height: height, opacity: 1, duration: 0.5, ease: 'elastic.out(1, 0.5)' }
+            );
+            // Morph icon to X (45 degree rotation makes + look like x)
+            gsap.to(icon, {
+                rotation: 45,
+                duration: 0.4,
+                ease: 'back.out(1.7)'
+            });
+        }
+    }
+
+    // ==================== CONTACT FORM HANDLING ====================
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successMessage = document.getElementById('successMessage');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Add loading state
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            // Simulate form submission
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Create confetti effect
+            createConfetti();
+
+            // Show success message with animation
+            gsap.to(contactForm, {
+                opacity: 0,
+                y: -30,
+                scale: 0.95,
+                duration: 0.5,
+                ease: 'power2.in',
+                onComplete: () => {
+                    contactForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+
+                    gsap.fromTo(successMessage,
+                        { opacity: 0, y: 30, scale: 0.9 },
+                        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.7)' }
+                    );
+
+                    // Animate checkmark
+                    gsap.fromTo('.success-icon svg path:last-child',
+                        { strokeDasharray: 20, strokeDashoffset: 20 },
+                        { strokeDashoffset: 0, duration: 0.8, delay: 0.3, ease: 'power2.out' }
+                    );
+                }
+            });
+
+            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
+        });
+    }
+
+    function resetContactForm() {
+        gsap.to(successMessage, {
+            opacity: 0,
+            y: -30,
+            scale: 0.95,
+            duration: 0.4,
+            ease: 'power2.in',
+            onComplete: () => {
+                successMessage.style.display = 'none';
+                contactForm.style.display = 'block';
+                contactForm.reset();
+
+                gsap.fromTo(contactForm,
+                    { opacity: 0, y: 30, scale: 0.95 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.4)' }
+                );
+            }
+        });
+    }
+
+    // ==================== CONFETTI EFFECT ====================
+    function createConfetti() {
+        const colors = ['#1EA896', '#A0ECDC', '#67E1CB', '#FFFFFF'];
+        const confettiCount = 50;
+
+        for (let i = 0; i < confettiCount; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.width = (Math.random() * 10 + 5) + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            confetti.style.left = (window.innerWidth / 2 + (Math.random() - 0.5) * 200) + 'px';
+            confetti.style.top = (window.innerHeight / 2) + 'px';
+            document.body.appendChild(confetti);
+
+            gsap.to(confetti, {
+                x: (Math.random() - 0.5) * 500,
+                y: Math.random() * -400 - 100,
+                rotation: Math.random() * 720 - 360,
+                opacity: 0,
+                duration: 2 + Math.random(),
+                ease: 'power2.out',
+                onComplete: () => confetti.remove()
+            });
+        }
+    }
+    </script>
+</body>
+</html>
